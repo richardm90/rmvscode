@@ -1,1 +1,2 @@
 SEEDCUSDET.CMD: SEEDCUSDET-Seed_CUSDET_Table.cmd
+WRKCUS.CMD: WRKCUS-Work_With_Customers.cmd
