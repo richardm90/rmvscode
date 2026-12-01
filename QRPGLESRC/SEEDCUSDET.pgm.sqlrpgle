@@ -97,6 +97,7 @@ dcl-proc SEEDCUSDET;
       // Create CUSDET row
       cusdet = CUSDET_new();
       cusdet.CODE            = gen_code(company_name);
+      cusdet.STATUS          = gen_status();
       cusdet.NAME            = company_name;
       cusdet.ADDRESS_LINE1   = address;
       cusdet.ADDRESS_LINE2   = city;
@@ -144,6 +145,32 @@ dcl-proc gen_code;
        + %editc(g_index: 'X');
 
   return code;
+end-proc;
+
+//==============================================================================
+// gen_status
+//   Generate a random customer status, weighted roughly 80% active, 10% new
+//   and 10% closed
+//==============================================================================
+
+dcl-proc gen_status;
+  dcl-pi *n like(CUSDET_STATUS_t) end-pi;
+
+  dcl-s status like(CUSDET_STATUS_t);
+  dcl-s pick   like(INTEGER_t);
+
+  pick = random(100);
+
+  select;
+    when pick < 10;
+      status = CUSDET_STATUS_NEW;
+    when pick < 20;
+      status = CUSDET_STATUS_CLOSED;
+    other;
+      status = CUSDET_STATUS_ACTIVE;
+  endsl;
+
+  return status;
 end-proc;
 
 //==============================================================================
