@@ -72,6 +72,17 @@ dcl-pr CUSDET_error like(BOOLEAN_t) end-pr;
 
 dcl-pr CUSDET_found like(BOOLEAN_t) end-pr;
 
+///
+// Return the description of a customer status code, e.g. 'A' is 'Active'.
+//
+// @param The customer status code.
+// @return The status description, 'Unknown' if the code is not recognised.
+///
+
+dcl-pr CUSDET_status_description like(CUSDET_STATUS_DESCRIPTION_t);
+  status like(CUSDET_STATUS_t) const;
+end-pr;
+
 dcl-pr CUSDET_exists like(BOOLEAN_t);
   CODE like(CUSDET_CODE_t) const;
   ID   like(INTEGER_t) const options(*nopass);

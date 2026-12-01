@@ -205,3 +205,27 @@ dcl-proc CUSDET_exists export;
 
   return CUSDET_found();
 end-proc;
+
+//==============================================================================
+// CUSDET_status_description
+//   Returns the description of a customer status code
+//
+//   This matches the STATUS_DESCRIPTION column of the CUSDETVL view.
+//==============================================================================
+
+dcl-proc CUSDET_status_description export;
+  dcl-pi *n like(CUSDET_STATUS_DESCRIPTION_t);
+    status like(CUSDET_STATUS_t) const;
+  end-pi;
+
+  select;
+    when %upper(status) = CUSDET_STATUS_NEW;
+      return 'New';
+    when %upper(status) = CUSDET_STATUS_ACTIVE;
+      return 'Active';
+    when %upper(status) = CUSDET_STATUS_CLOSED;
+      return 'Closed';
+  endsl;
+
+  return 'Unknown';
+end-proc;

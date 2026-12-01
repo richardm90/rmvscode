@@ -38,6 +38,8 @@ dcl-ds g_indds;
   i_sflend            ind pos(33);
   i_sflclr            ind pos(34);
   i_sflerr            ind pos(35);
+  i_status_closed     ind pos(41);
+  i_status_new        ind pos(42);
   i_error             ind pos(90);
 end-ds;
 
@@ -102,6 +104,9 @@ dcl-proc DELCUS;
 
     DACODE = cusdet.CODE;
     DAID   = '(Id=' + %char(cusdet.ID) + ')';
+    DASTAT = CUSDET_status_description(cusdet.STATUS);
+    i_status_closed = (cusdet.STATUS = CUSDET_STATUS_CLOSED);
+    i_status_new    = (cusdet.STATUS = CUSDET_STATUS_NEW);
     DANAME = cusdet.NAME;
     DAADD1 = cusdet.ADDRESS_LINE1;
     DAADD2 = cusdet.ADDRESS_LINE2;

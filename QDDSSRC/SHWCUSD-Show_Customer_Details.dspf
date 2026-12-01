@@ -22,9 +22,13 @@
      A                                  3  2'Code'
      A            DACODE        10A  O  3 11DSPATR(HI)
      A            DAID          20A  O    +2DSPATR(HI)
+     A                                  4  2'Status'
+     A            DASTAT        10A  O  4 11DSPATR(HI)
+     A  41                                  COLOR(RED)
+     A  42                                  COLOR(BLU)
       *
-     A                                  5  2'Name'
-     A            DANAME        40A  O  5 11DSPATR(HI)
+     A                                  6  2'Name'
+     A            DANAME        40A  O  6 11DSPATR(HI)
       *
      A                                  7  2'Address'
      A            DAADD1        40A  O  7 11DSPATR(HI)
@@ -35,6 +39,7 @@
       *
      A                                 13  2'Contact'
      A            DACONT        68A  O 13 11DSPATR(HI)
+     A                                 14  2'Email'
      A            DAEMAIL       68A  O 14 11DSPATR(HI)
       *
      A                                 16  2'Credit Limit'

@@ -410,6 +410,20 @@ dcl-proc test_CUSDET_exists export;
   assert(not CUSDET_exists(%upper(g_run_id) + '9'): 'Unknown code was found');
 end-proc;
 
+//==============================================================================
+// CUSDET_status_description
+//==============================================================================
+
+dcl-proc test_CUSDET_status_description export;
+  dcl-pi *n extproc(*dclcase) end-pi;
+
+  assert_text('New': CUSDET_status_description(CUSDET_STATUS_NEW): 'New');
+  assert_text('Active': CUSDET_status_description(CUSDET_STATUS_ACTIVE): 'Active');
+  assert_text('Closed': CUSDET_status_description(CUSDET_STATUS_CLOSED): 'Closed');
+  assert_text('Active': CUSDET_status_description('a'): 'Lower case code');
+  assert_text('Unknown': CUSDET_status_description('X'): 'Unrecognised code');
+end-proc;
+
 // With an ID, the check is against rows OTHER than that ID. This is how an
 // update screen asks "does another customer already use this code?".
 dcl-proc test_CUSDET_exists_excluding_id export;
