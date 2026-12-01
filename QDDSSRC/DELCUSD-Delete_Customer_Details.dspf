@@ -6,6 +6,7 @@
       *
      A                                      DSPSIZ(24 80 *DS3)
      A                                      CF03
+     A                                      CF12
      A                                      CF15
      A                                      PRINT
      A                                      INDARA
@@ -44,6 +45,25 @@
      A            DACOMM       120A  O 18 11DSPATR(HI)
       *
      A            DAFKY1        65A  O 21  2COLOR(BLU)
+      *
+      *=========================================================================
+      * Delete confirmation window (F15)
+      *=========================================================================
+      *
+     A          R DELCUSAW
+     A                                      WINDOW(7 15 10 50)
+     A                                      WDWTITLE((*TEXT 'Confirm Delete') -
+     A                                                *CENTER)
+     A                                      USRRSTDSP
+     A                                  1  2'Are you sure you want to delete'
+     A            DAWCODE       10A  O  3  2DSPATR(HI)
+     A            DAWNAME       40A  O  4  2DSPATR(HI)
+     A            DAWCONF        2Y 0B  6  2
+     A                                      SNGCHCFLD((*NUMROW 2) (*GUTTER 2))
+     A                                      CHOICE(1 'Cancel - keep customer')
+     A                                      CHOICE(2 'Delete the customer')
+     A                                  9  2'Enter=Select  F12=Cancel'
+     A                                      COLOR(BLU)
       *
       *=========================================================================
       * Common message subfile

@@ -6,12 +6,14 @@
       *
      A                                      DSPSIZ(24 80 *DS3)
      A                                      CF03
+     A                                      CF12
      A                                      CF06
      A                                      CF07
      A                                      CF08
      A                                      CF13
      A                                      CF14
      A                                      CF15
+     A                                      CF17
      A                                      PRINT
      A                                      INDARA
      A                                      PAGEDOWN
@@ -42,6 +44,7 @@
      A            DARCD         10A  H
      A            DAFLD         10A  H
      A            DATITLE       28A  O  1  2DSPATR(HI)
+     A            DAFILT        20A  O  1 40DSPATR(HI)
       *
      A                                  3  2'Search'
      A            DASEARCH      40A  B    +2DSPATR(HI)
@@ -61,9 +64,28 @@
      A          R WRKCUSAF
      A                                      OVERLAY
      A                                      KEEP
-     A            DAFKY1        65A  O 21  2COLOR(BLU)
+     A            DAFKY1        67A  O 21  2COLOR(BLU)
      A            DAMORE         7A  O 21 70DSPATR(HI)
      A*           DAFKY2        30A  O 22  2COLOR(BLU)
+      *
+      *=========================================================================
+      * Status filter window (F17)
+      *=========================================================================
+      *
+     A          R WRKCUSAW
+     A                                      WINDOW(6 20 10 40)
+     A                                      WDWTITLE((*TEXT 'Select Status') -
+     A                                                *CENTER)
+     A                                      USRRSTDSP
+     A                                  1  2'Show customers with status:'
+     A            DAFSTAT        2Y 0B  3  2
+     A                                      SNGCHCFLD((*NUMROW 4) (*GUTTER 2))
+     A                                      CHOICE(1 'All')
+     A                                      CHOICE(2 'New')
+     A                                      CHOICE(3 'Active')
+     A                                      CHOICE(4 'Closed')
+     A                                  8  2'Enter=Select  F12=Cancel'
+     A                                      COLOR(BLU)
       *
       *=========================================================================
       * Common message subfile

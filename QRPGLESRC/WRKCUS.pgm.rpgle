@@ -49,6 +49,16 @@ dcl-ds g_indds;
 end-ds;
 
 //==============================================================================
+// Define global constants
+//==============================================================================
+
+// Status filter window choices (CHOICE numbers in the WRKCUSAW record)
+dcl-c c_STATUS_ALL    1;
+dcl-c c_STATUS_NEW    2;
+dcl-c c_STATUS_ACTIVE 3;
+dcl-c c_STATUS_CLOSED 4;
+
+//==============================================================================
 // Define global prototypes
 //==============================================================================
 
@@ -82,6 +92,7 @@ dcl-proc WRKCUS;
   dcl-s index like(INTEGER_t);
   dcl-s last_DASEARCH like(DASEARCH);
   dcl-s last_DAPAGE   like(DAPAGE);
+  dcl-s status_choice like(DAFSTAT) inz(c_STATUS_ALL);
 
   open WRKCUSD;
 
@@ -123,10 +134,11 @@ dcl-proc WRKCUS;
     datitle = 'Work with Customers';
     dasearch = '';
 
+    exsr set_filter_text;
     exsr set_subfile;
 
     i_error = false;
-    dafky1 = 'Roll  Enter  F3=Exit  F6=Add  F13=Show  F14=Update  F15=Delete';
+    dafky1 = 'Roll Enter F3=Exit F6=Add F13=Show F14=Update F15=Delete F17=Filter';
   endsr;
 
   begsr process;
@@ -146,6 +158,10 @@ dcl-proc WRKCUS;
       // Return (F3)
       when g_fkey = F3;
         exit = true;
+
+      // Filter by status (F17)
+      when g_fkey = F17;
+        exsr filter_status;
 
       // Add (F6)
       when g_fkey = F6;
@@ -219,6 +235,52 @@ dcl-proc WRKCUS;
 
     last_DASEARCH = DASEARCH;
     last_DAPAGE   = DAPAGE;
+  endsr;
+
+  //==============================================================================
+  // filter_status
+  //   Prompt for a status using the single choice window and reload the list
+  //==============================================================================
+
+  begsr filter_status;
+    DAFSTAT = status_choice;
+    exfmt WRKCUSAW;
+
+    // Anything other than Enter, or no choice made, leaves the filter as is
+    if g_fkey <> Enter or DAFSTAT < c_STATUS_ALL or DAFSTAT > c_STATUS_CLOSED;
+      leavesr;
+    endif;
+
+    status_choice = DAFSTAT;
+    select;
+      when status_choice = c_STATUS_NEW;
+        sel.STATUS = CUSDET_STATUS_NEW;
+      when status_choice = c_STATUS_ACTIVE;
+        sel.STATUS = CUSDET_STATUS_ACTIVE;
+      when status_choice = c_STATUS_CLOSED;
+        sel.STATUS = CUSDET_STATUS_CLOSED;
+      other;
+        sel.STATUS = '';
+    endsl;
+
+    calc.req_page = 1;
+    CUSDET_list(calc: sel: data);
+    exsr set_filter_text;
+    exsr set_subfile;
+    last_DAPAGE = DAPAGE;
+  endsr;
+
+  begsr set_filter_text;
+    select;
+      when status_choice = c_STATUS_NEW;
+        dafilt = 'Status: New';
+      when status_choice = c_STATUS_ACTIVE;
+        dafilt = 'Status: Active';
+      when status_choice = c_STATUS_CLOSED;
+        dafilt = 'Status: Closed';
+      other;
+        dafilt = 'Status: All';
+    endsl;
   endsr;
 
   begsr roll_up;

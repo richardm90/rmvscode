@@ -42,6 +42,14 @@ dcl-ds g_indds;
 end-ds;
 
 //==============================================================================
+// Define global constants
+//==============================================================================
+
+// Delete confirmation window choices (CHOICE numbers in the DELCUSAW record)
+dcl-c c_CONFIRM_CANCEL 1;
+dcl-c c_CONFIRM_DELETE 2;
+
+//==============================================================================
 // DELCUS
 //   Program entry point
 //==============================================================================
@@ -107,8 +115,6 @@ dcl-proc DELCUS;
     DACRED = cusdet.CREDIT_LIMIT;
     DACOMM = cusdet.COMMENTS;
 
-    addmsg('CONFIRM DELETION OF CUSTOMER ' + %trimr(DACODE));
-
     i_error = false;
     dafky1 = 'F3=Exit  F15=Delete';
   endsr;
@@ -127,9 +133,13 @@ dcl-proc DELCUS;
 
     // Delete (F15)
     when g_fkey = F15;
-      if delete_customer(id);
-        addmsg_info('Customer ' + %trimr(DACODE) + ' deleted');
-        exit = true;
+      if confirm_delete();
+        if delete_customer(id);
+          addmsg_info('Customer ' + %trimr(DACODE) + ' deleted');
+          exit = true;
+        else;
+          addmsg('ERROR DELETING CUSTOMER ' + %trimr(DACODE));
+        endif;
       endif;
 
     other;
@@ -139,6 +149,23 @@ dcl-proc DELCUS;
 
   endsr;
 
+end-proc;
+
+//==============================================================================
+// confirm_delete
+//   Ask for confirmation using the single choice window, defaulting to Cancel.
+//   Returns true only if the user chose to delete.
+//==============================================================================
+
+dcl-proc confirm_delete;
+  dcl-pi *n like(BOOLEAN_t) end-pi;
+
+  DAWCODE = DACODE;
+  DAWNAME = DANAME;
+  DAWCONF = c_CONFIRM_CANCEL;
+  exfmt DELCUSAW;
+
+  return (g_fkey = Enter and DAWCONF = c_CONFIRM_DELETE);
 end-proc;
 
 //==============================================================================
