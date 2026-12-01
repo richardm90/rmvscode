@@ -23,7 +23,7 @@
      A          R WRKCUSAS                  SFL
      A            DARRN          5S 0H
      A            DASID         10S 0H
-     A            DASSTAT        5A  O  6  3DSPATR(HI)
+     A            DASSTAT        6A  O  6  2DSPATR(HI)
      A            DASCODE       10A  O    +2DSPATR(HI)
      A            DASNAME       40A  O    +2DSPATR(HI)
      A            DASPCOD       10A  O    +2DSPATR(HI)
@@ -66,7 +66,6 @@
      A                                      KEEP
      A            DAFKY1        67A  O 21  2COLOR(BLU)
      A            DAMORE         7A  O 21 70DSPATR(HI)
-     A*           DAFKY2        30A  O 22  2COLOR(BLU)
       *
       *=========================================================================
       * Status filter window (F17)
